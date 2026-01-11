@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinnamoroll Pomodoro Zamanlayıcı ☁️</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating decorations -->
+    <div class="decorations">
+        <div class="cloud cloud-1">☁️</div>
+        <div class="cloud cloud-2">☁️</div>
+        <div class="cloud cloud-3">☁️</div>
+        <div class="star star-1">⭐</div>
+        <div class="star star-2">✨</div>
+        <div class="star star-3">⭐</div>
+        <div class="star star-4">✨</div>
+        <div class="heart heart-1">💗</div>
+        <div class="heart heart-2">💕</div>
+    </div>
+
+    <div class="container">
+        <!-- Header with Cinnamoroll -->
+        <header class="header">
+            <div class="cinnamoroll-mascot">
+                <img src="https://media1.tenor.com/m/JkvLVitCxogAAAAC/cinnamoroll.gif" 
+                     alt="Cinnamoroll" 
+                     class="cinnamoroll-img">
+            </div>
+            <h1>Cinnamoroll Pomodoro</h1>
+            <p class="subtitle">Odaklan ve tatlı kal! ☁️</p>
+        </header>
+
+        <!-- Timer modes -->
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="pomodoro" data-time="25">
+                🍅 Odaklan
+            </button>
+            <button class="mode-btn" data-mode="shortBreak" data-time="5">
+                ☕ Kısa Mola
+            </button>
+            <button class="mode-btn" data-mode="longBreak" data-time="15">
+                🌙 Uzun Mola
+            </button>
+        </div>
+
+        <!-- Timer display -->
+        <div class="timer-container">
+            <div class="timer-ring">
+                <svg class="progress-ring" width="280" height="280">
+                    <circle class="progress-ring-bg" cx="140" cy="140" r="130" />
+                    <circle class="progress-ring-circle" cx="140" cy="140" r="130" />
+                </svg>
+                <div class="timer-display">
+                    <span id="minutes">25</span>
+                    <span class="colon">:</span>
+                    <span id="seconds">00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Control buttons -->
+        <div class="controls">
+            <button id="startBtn" class="control-btn primary">
+                <span class="btn-icon">▶</span>
+                <span class="btn-text">Başlat</span>
+            </button>
+            <button id="pauseBtn" class="control-btn secondary" disabled>
+                <span class="btn-icon">⏸</span>
+                <span class="btn-text">Duraklat</span>
+            </button>
+            <button id="resetBtn" class="control-btn tertiary">
+                <span class="btn-icon">↺</span>
+                <span class="btn-text">Sıfırla</span>
+            </button>
+        </div>
+
+        <!-- Session counter -->
+        <div class="session-info">
+            <div class="session-counter">
+                <span class="session-label">Tamamlanan oturumlar:</span>
+                <div class="session-dots" id="sessionDots">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+            <div class="total-sessions">
+                Bugün toplam <span id="totalSessions">0</span> 🎉
+            </div>
+        </div>
+
+        <!-- Settings panel -->
+        <div class="settings-toggle">
+            <button id="settingsBtn" class="settings-btn">
+                ⚙️ Ayarlar
+            </button>
+        </div>
+
+        <div class="settings-panel" id="settingsPanel">
+            <h3>⏰ Zamanlayıcı Ayarları</h3>
+            <div class="setting-group">
+                <label for="focusTime">Odaklanma Süresi (dk)</label>
+                <input type="number" id="focusTime" value="25" min="1" max="60">
+            </div>
+            <div class="setting-group">
+                <label for="shortBreakTime">Kısa Mola (dk)</label>
+                <input type="number" id="shortBreakTime" value="5" min="1" max="30">
+            </div>
+            <div class="setting-group">
+                <label for="longBreakTime">Uzun Mola (dk)</label>
+                <input type="number" id="longBreakTime" value="15" min="1" max="60">
+            </div>
+            <div class="setting-group">
+                <label for="autoStart">
+                    <input type="checkbox" id="autoStart">
+                    Molaları otomatik başlat
+                </label>
+            </div>
+            <div class="setting-group">
+                <label for="soundEnabled">
+                    <input type="checkbox" id="soundEnabled" checked>
+                    Ses bildirimleri
+                </label>
+            </div>
+            <button id="saveSettings" class="save-btn">Ayarları Kaydet 💾</button>
+        </div>
+
+        <!-- Motivational messages -->
+        <div class="message-box" id="messageBox">
+            <p id="motivationalMessage">Birlikte odaklanalım! Yapabilirsin! 💪</p>
+        </div>
+    </div>
+
+    <!-- Completion celebration -->
+    <div class="celebration" id="celebration">
+        <div class="celebration-content">
+            <img src="https://media1.tenor.com/m/JkvLVitCxogAAAAC/cinnamoroll.gif" 
+                 alt="Cinnamoroll" 
+                 class="celebration-cinnamoroll-img">
+            <h2>Harika!</h2>
+            <p id="celebrationMessage">Bir odaklanma oturumunu tamamladın!</p>
+            <button id="celebrationClose" class="celebration-btn">Devam Et ☁️</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
